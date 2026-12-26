@@ -20,7 +20,7 @@ A fast, honest, bilingual (`中文` / `English`) standalone reference for choosi
 - **Semantic icons & grouped catalog / 语义图标与受众分组**：8 套统一线宽角色图标＋克制身份色（顶栏保留 4 格 Windows Logo）；目录按「个人与办公 / 组织与教育 / 长期固定通道」分组展示，消除孤儿空位。
 - **Grouped feature matrix & inline ESU / 分组矩阵与 ESU 标注**：5 组清晰分隔、首列固定横滑、真实「仅看差异」过滤，Windows 10 直接内联标出 `ESU` / `ESU → 2030`。
 - **Shareable compare URL / 可分享对比链接**：`#/compare/w11-home,w11-pro` 支持直开与「复制链接」，`Pro` vs `Pro Education` 如实展示授权渠道与教育默认配置差异。
-- **Dedicated mobile web app / 独立手机端 (`mobile.html`)**：非桌面缩小版——顶栏内置紧凑 `11 | 10` 切换与全屏搜索；底部 5 标签导航（无悬浮遮挡栏）；对比页采用「双项对比（固定双选择器）｜按项查看（8 行平铺清单）」原生手机交互，无左侧固定列遮挡与嵌套胶囊堆叠。
+- **Dedicated mobile web app / 独立手机端 (`mobile.html`)**：抛弃桌面排版从零设计的原生移动体验——无永久双层顶栏，底部 4 栏拇指导航（`发现 / 版本 / 对比 / 搜索`）；内置 `2024–2034` 支持周期时间轴、横向场景滑动卡、30 秒选型弹窗、版本对比托盘、底部抽屉选择器（支持 `Win 11 ↔ Win 10` 跨代对比）、差异结论卡＋对数硬件上限条＋可折叠相同项，以及跨代全局搜索与常见疑问。
 - **Bilingual & 3-state theme / 双语与三态主题**：`中文 / EN`、`跟随系统 / 浅色 / 深色`，同步更新浏览器 `theme-color`。
 
 ![Edition catalog grouped view](assets/preview-catalog.png)
