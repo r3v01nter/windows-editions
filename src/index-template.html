@@ -14,6 +14,14 @@
 <link rel="canonical" href="https://r3v01nter.github.io/windows-editions/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3Crect x='12.9' y='2' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3Crect x='2' y='12.9' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3Crect x='12.9' y='12.9' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3C/svg%3E">
 <title>Windows 版本选择指南 · Windows Editions Guide</title>
+<script>
+  try {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('view') !== 'desktop' && window.top === window.self && window.innerWidth <= 760) {
+      location.replace('mobile.html' + (location.search || '') + (location.hash || ''));
+    }
+  } catch (e) {}
+</script>
 <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>

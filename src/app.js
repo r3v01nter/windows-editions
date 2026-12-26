@@ -57,6 +57,7 @@
       reqTitle: '最低系统要求', capTitle: '核心功能覆盖', exclTitle: '不包含什么',
       themeSystem: '跟随系统', themeLight: '浅色外观', themeDark: '深色外观',
       footerNote: '非官方独立参考工具，与 Microsoft 无隶属关系 · 数据核对 <span style="white-space:nowrap">2026-12-26</span>',
+      footerMobile: '手机版',
       footerNotes: '数据说明', footerMs: '微软官网 ↗',
       max3: '最多同时对比 3 个版本，请先移除一个。', min2: '至少选择 2 个版本再对比。', cleared: '已清空对比。',
       selectedPrefix: '已选', channel: '授权渠道', updateCycle: '更新节奏',
@@ -99,6 +100,7 @@
       reqTitle: 'Minimum requirements', capTitle: 'Core capabilities', exclTitle: 'Not included',
       themeSystem: 'System', themeLight: 'Light', themeDark: 'Dark',
       footerNote: 'Independent unofficial reference, not affiliated with Microsoft · Verified <span style="white-space:nowrap">2026-12-26</span>',
+      footerMobile: 'Mobile',
       footerNotes: 'Data notes', footerMs: 'Microsoft ↗',
       max3: 'Up to 3 editions can be compared. Remove one first.', min2: 'Select at least 2 editions to compare.', cleared: 'Comparison cleared.',
       selectedPrefix: 'Selected', channel: 'Channel', updateCycle: 'Updates',
@@ -264,6 +266,7 @@
       <span>${t('footerNote')}</span>
       <div class="footer-links">
         <button type="button" data-open-notes>${t('footerNotes')}</button>
+        <a href="mobile.html?view=mobile">${t('footerMobile')}</a>
         <a href="${D.meta.links.msWindows}" target="_blank" rel="noopener noreferrer">${t('footerMs')}</a>
       </div>
     </footer>`;

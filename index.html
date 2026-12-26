@@ -15,6 +15,14 @@
 <link rel="canonical" href="https://r3v01nter.github.io/windows-editions/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3Crect x='12.9' y='2' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3Crect x='2' y='12.9' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3Crect x='12.9' y='12.9' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3C/svg%3E">
 <title>Windows 版本选择指南 · Windows Editions Guide</title>
+<script>
+  try {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('view') !== 'desktop' && window.top === window.self && window.innerWidth <= 760) {
+      location.replace('mobile.html' + (location.search || '') + (location.hash || ''));
+    }
+  } catch (e) {}
+</script>
 <style>
 /* =====================================================================
    Windows Editions Guide — Streamlined Fluent 2 / Store Design System
@@ -1275,6 +1283,7 @@ window.WE_DATA = {
       reqTitle: '最低系统要求', capTitle: '核心功能覆盖', exclTitle: '不包含什么',
       themeSystem: '跟随系统', themeLight: '浅色外观', themeDark: '深色外观',
       footerNote: '非官方独立参考工具，与 Microsoft 无隶属关系 · 数据核对 <span style="white-space:nowrap">2026-12-26</span>',
+      footerMobile: '手机版',
       footerNotes: '数据说明', footerMs: '微软官网 ↗',
       max3: '最多同时对比 3 个版本，请先移除一个。', min2: '至少选择 2 个版本再对比。', cleared: '已清空对比。',
       selectedPrefix: '已选', channel: '授权渠道', updateCycle: '更新节奏',
@@ -1317,6 +1326,7 @@ window.WE_DATA = {
       reqTitle: 'Minimum requirements', capTitle: 'Core capabilities', exclTitle: 'Not included',
       themeSystem: 'System', themeLight: 'Light', themeDark: 'Dark',
       footerNote: 'Independent unofficial reference, not affiliated with Microsoft · Verified <span style="white-space:nowrap">2026-12-26</span>',
+      footerMobile: 'Mobile',
       footerNotes: 'Data notes', footerMs: 'Microsoft ↗',
       max3: 'Up to 3 editions can be compared. Remove one first.', min2: 'Select at least 2 editions to compare.', cleared: 'Comparison cleared.',
       selectedPrefix: 'Selected', channel: 'Channel', updateCycle: 'Updates',
@@ -1482,6 +1492,7 @@ window.WE_DATA = {
       <span>${t('footerNote')}</span>
       <div class="footer-links">
         <button type="button" data-open-notes>${t('footerNotes')}</button>
+        <a href="mobile.html?view=mobile">${t('footerMobile')}</a>
         <a href="${D.meta.links.msWindows}" target="_blank" rel="noopener noreferrer">${t('footerMs')}</a>
       </div>
     </footer>`;

@@ -12,7 +12,7 @@ A fast, honest, bilingual (`中文` / `English`) standalone reference for choosi
   - Windows 10 `22H2`: mainstream support ended `2025-10-14` (consumer ESU through `2027-10-12`, commercial ESU up to `2028-10-10`).
   - Windows 10 `LTSC 2021`: mainstream ends `2027-01-12`; paid ESU (available since `2026-09-01`) up to `2030-01-08`; IoT LTSC 2021 extended support ends `2032-01-13`.
 - **Live site / 在线站点（部署后）**：https://r3v01nter.github.io/windows-editions/
-- **Offline single-file build / 离线单文件**：直接用浏览器打开 `index.html`。
+- **Offline single-file builds / 离线单文件**：桌面端打开 `index.html`，手机端自动切换至独立构建的 `mobile.html`（也可手动加 `?view=desktop` / `?view=mobile` 强制切换，共享同一套哈希链接与 `src/data.js` 数据源）。
 
 ## Features / 核心功能
 
@@ -20,7 +20,7 @@ A fast, honest, bilingual (`中文` / `English`) standalone reference for choosi
 - **Semantic icons & grouped catalog / 语义图标与受众分组**：8 套统一线宽角色图标＋克制身份色（顶栏保留 4 格 Windows Logo）；目录按「个人与办公 / 组织与教育 / 长期固定通道」分组展示，消除孤儿空位。
 - **Grouped feature matrix & inline ESU / 分组矩阵与 ESU 标注**：5 组清晰分隔、首列固定横滑、真实「仅看差异」过滤，Windows 10 直接内联标出 `ESU` / `ESU → 2030`。
 - **Shareable compare URL / 可分享对比链接**：`#/compare/w11-home,w11-pro` 支持直开与「复制链接」，`Pro` vs `Pro Education` 如实展示授权渠道与教育默认配置差异。
-- **Full keyboard & mobile support / 键盘无障碍与移动端**：`Ctrl+K` 搜索支持拼音/缩写容错与 `↑ / ↓ / Enter` 选择；弹窗具备完整 `Tab` 焦点陷阱与 `Esc` 关闭；手机端点击对比摘要 `已选 N/3 ⌃` 可展开底部管理抽屉。
+- **Dedicated mobile web app / 独立手机端 (`mobile.html`)**：非桌面缩小版——顶栏内置紧凑 `11 | 10` 切换与全屏搜索；底部 5 标签导航（无悬浮遮挡栏）；对比页采用「双项对比（固定双选择器）｜按项查看（8 行平铺清单）」原生手机交互，无左侧固定列遮挡与嵌套胶囊堆叠。
 - **Bilingual & 3-state theme / 双语与三态主题**：`中文 / EN`、`跟随系统 / 浅色 / 深色`，同步更新浏览器 `theme-color`。
 
 ![Edition catalog grouped view](assets/preview-catalog.png)
@@ -31,25 +31,17 @@ A fast, honest, bilingual (`中文` / `English`) standalone reference for choosi
 node assemble.js
 ```
 
-Generates `index.html` and `data/editions.json` (plus a local `store-concept.html` alias excluded via `.gitignore`) from the single source of truth in `src/`:
+Generates `index.html`, `mobile.html`, and `data/editions.json` (plus a local `store-concept.html` alias excluded via `.gitignore`) from the single source of truth in `src/`:
 
 ```text
 src/
-  index-template.html
+  data.js               # Shared single source of truth
+  index-template.html   # Desktop app
   styles.css
-  data.js
   app.js
-assets/
-  preview-light.png
-  preview-dark.png
-  preview-catalog.png
-  preview-mobile.png
-data/
-  editions.json
-assemble.js
-serve.js
-robots.txt
-sitemap.xml
+  mobile-template.html  # Dedicated mobile app
+  mobile.css
+  mobile.js
 ```
 
 Optional local preview server:
