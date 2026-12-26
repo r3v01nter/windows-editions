@@ -284,13 +284,17 @@
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" data-nav="store" data-os-go="${state.os}">${t('browseAll')}</button>
             <button class="btn btn-secondary" type="button" data-nav="matrix">${t('openMatrix')}</button>
-            <button class="btn btn-ghost" type="button" data-nav="wizard">${t('runWizard')}</button>
           </div>
-          <div class="preset-strip" aria-label="${t('presetsLabel')}">
-            <span class="preset-label">${t('presetsLabel')}:</span>
-            <button class="preset-chip" type="button" data-preset="w${state.os}-home,w${state.os}-pro">Home vs Pro</button>
-            <button class="preset-chip" type="button" data-preset="w${state.os}-enterprise,w${state.os}-ltsc">Enterprise vs LTSC</button>
-            <button class="preset-chip" type="button" data-preset="w${state.os}-ltsc,w${state.os}-iot">LTSC vs IoT</button>
+          <div class="preset-block" aria-label="${t('presetsLabel')}">
+            <div class="preset-head">
+              <span class="preset-label">${t('presetsLabel')}</span>
+              <button class="preset-wiz" type="button" data-nav="wizard">${t('runWizard')} →</button>
+            </div>
+            <div class="preset-strip">
+              <button class="preset-chip" type="button" data-preset="w${state.os}-home,w${state.os}-pro">Home vs Pro</button>
+              <button class="preset-chip" type="button" data-preset="w${state.os}-enterprise,w${state.os}-ltsc">Enterprise vs LTSC</button>
+              <button class="preset-chip" type="button" data-preset="w${state.os}-ltsc,w${state.os}-iot">LTSC vs IoT</button>
+            </div>
           </div>
         </div>
         <div class="quick-pick" aria-label="Quick edition picker">
