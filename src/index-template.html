@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Windows 11 与 Windows 10 版本选择指南：无虚构跑分，按支持周期、功能差异、硬件上限与官方渠道帮你快速决定该装哪个 Windows 版本。">
+<meta property="og:title" content="Windows Editions Guide · Windows 版本选择指南">
+<meta property="og:description" content="Bilingual reference comparing Windows 11 & 10 editions, support lifecycles, feature matrix, hardware limits, and official Microsoft links.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://r3v01nter.github.io/windows-editions/">
+<meta property="og:image" content="https://r3v01nter.github.io/windows-editions/assets/preview-light.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f7fc">
+<link rel="canonical" href="https://r3v01nter.github.io/windows-editions/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3Crect x='12.9' y='2' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3Crect x='2' y='12.9' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3Crect x='12.9' y='12.9' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3C/svg%3E">
+<title>Windows 版本选择指南 · Windows Editions Guide</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<div class="app">
+  <header class="topbar" id="topbar">
+    <button class="brand" type="button" data-nav="home">
+      <span class="win-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name" id="brandName">Windows 版本指南</span>
+    </button>
+
+    <nav class="top-nav" id="topNav" aria-label="主导航">
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      <button class="nav-link" type="button" data-nav="home" data-i18n="navHome">首页</button>
+      <button class="nav-link" type="button" data-nav="store" data-i18n="navCatalog">版本目录</button>
+      <button class="nav-link" type="button" data-nav="matrix" data-i18n="navMatrix">功能矩阵</button>
+      <button class="nav-link" type="button" data-nav="wizard" data-i18n="navWizard">选型向导</button>
+      <button class="nav-link" type="button" data-nav="compare"><span data-i18n="navCompare">对比</span><em class="nav-count" id="navCompareCount" hidden>0</em></button>
+    </nav>
+
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-box" id="searchBox" role="search">
+        <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg>
+        <input id="searchInput" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchSuggest" aria-autocomplete="list">
+        <button class="s-clear" id="searchClear" type="button" aria-label="清空" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"></path></svg></button>
+        <kbd class="s-kbd">Ctrl K</kbd>
+      </div>
+      <div class="suggest" id="searchSuggest" role="listbox" hidden></div>
+    </div>
+    <button class="search-cancel" id="searchCancel" type="button" data-i18n="cancel">取消</button>
+
+    <div class="top-actions">
+      <div class="os-switch" id="osSwitch" role="group" aria-label="Windows version">
+        <span class="os-thumb" id="osThumb" aria-hidden="true"></span>
+        <button class="os-btn" type="button" data-os="11" aria-pressed="true"><span class="os-long">Win 11</span><span class="os-short">11</span></button>
+        <button class="os-btn" type="button" data-os="10" aria-pressed="false"><span class="os-long">Win 10</span><span class="os-short">10</span></button>
+      </div>
+      <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Theme"></button>
+    </div>
+  </header>
+
+  <main class="workspace" id="main" tabindex="-1">
+    <section class="view" id="homeView"></section>
+    <section class="view" id="storeView" hidden></section>
+    <section class="view" id="matrixView" hidden></section>
+    <section class="view" id="searchView" hidden></section>
+    <section class="view" id="detailView" hidden></section>
+    <section class="view" id="wizardView" hidden></section>
+  </main>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="移动导航">
+    <button type="button" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3l8.5 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path></svg><span data-i18n="mHome">首页</span></button>
+    <button type="button" data-nav="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.4"></rect><rect x="14" y="4" width="7" height="7" rx="1.4"></rect><rect x="3" y="13" width="7" height="7" rx="1.4"></rect><rect x="14" y="13" width="7" height="7" rx="1.4"></rect></svg><span data-i18n="mCatalog">目录</span></button>
+    <button type="button" data-nav="matrix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 4v16"></path></svg><span data-i18n="mMatrix">矩阵</span></button>
+    <button type="button" data-nav="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1.6"></rect><rect x="14" y="5" width="7" height="14" rx="1.6"></rect></svg><span data-i18n="mCompare">对比</span><em id="mobileCompareCount" hidden>0</em></button>
+    <button type="button" data-open-more aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"></circle><circle cx="12" cy="12" r="1.3"></circle><circle cx="19" cy="12" r="1.3"></circle></svg><span data-i18n="mMore">更多</span></button>
+  </nav>
+</div>
+
+<div class="compare-dock" id="compareDock" aria-live="polite" aria-hidden="true"></div>
+
+<div class="modal-layer" id="compareModal" hidden>
+  <div class="scrim" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <header class="modal-head">
+      <h2 id="compareTitle" data-i18n="compareTitle">并排对比</h2>
+      <button class="icon-btn" type="button" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </header>
+    <div class="modal-body" id="compareBody"></div>
+  </section>
+</div>
+
+<div class="modal-layer" id="notesModal" hidden>
+  <div class="scrim" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+    <header class="modal-head">
+      <h2 id="notesTitle" data-i18n="notesTitle">数据说明与范围</h2>
+      <button class="icon-btn" type="button" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </header>
+    <div class="modal-body" id="notesBody"></div>
+  </section>
+</div>
+
+<div class="modal-layer sheet-layer" id="moreSheet" hidden>
+  <div class="scrim" data-close-modal></div>
+  <section class="modal-panel sheet-panel" id="morePanel" role="dialog" aria-modal="true" aria-labelledby="moreTitle">
+    <div class="sheet-handle" id="sheetHandle" aria-hidden="true"><span></span></div>
+    <header class="modal-head sheet-head">
+      <h2 id="moreTitle" data-i18n="mMore">更多</h2>
+      <button class="icon-btn" type="button" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </header>
+    <div class="modal-body" id="moreBody"></div>
+  </section>
+</div>
+
+<div class="modal-layer sheet-layer" id="dockSheet" hidden>
+  <div class="scrim" data-close-modal></div>
+  <section class="modal-panel sheet-panel" id="dockPanel" role="dialog" aria-modal="true" aria-labelledby="dockSheetTitle">
+    <header class="modal-head">
+      <h2 id="dockSheetTitle" data-i18n="dockSheetTitle">已选对比版本</h2>
+      <button class="icon-btn" type="button" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </header>
+    <div class="modal-body" id="dockSheetBody"></div>
+  </section>
+</div>
+
+<button class="back-top" id="backTop" type="button" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<script src="src/data.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

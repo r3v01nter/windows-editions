@@ -1,63 +1,63 @@
-# Windows Editions Guide
+# Windows Editions Guide · Windows 版本选择指南
 
-<p align="center">
-  <img src="assets/windows-editions-hero.svg" alt="Windows Editions Guide — Windows 10 and Windows 11 edition reference" width="760">
-</p>
+![Windows Editions Guide preview](assets/preview-light.png)
 
-<p align="center">
-  <strong>Understand the differences. Choose the right Windows edition.</strong><br>
-  <sub>A bilingual reference guide to Windows 10 and Windows 11 editions, features, use cases, and support lifecycles.</sub>
-</p>
+A fast, honest, bilingual (`中文` / `English`) standalone reference for choosing between **Windows 11** and **Windows 10** editions — with zero fake benchmark scores, zero external runtime dependencies, and direct links to official Microsoft pages.
 
-<p align="center">
-  <a href="https://r3v01nter.github.io/windows-editions/">Open the live guide</a>
-</p>
+**中文简介**：面向装机、办公、开发与专用设备场景的双语参考指南，涵盖 15 个主流 Windows 11 / 10 版本。不展示虚构跑分、价格或评分，仅保留官方生命周期、真实功能差异、硬件支持上限与微软官方入口。
 
----
+- **Data verified / 数据核对日期**：`2026-12-26`
+  - Windows 11 `26H2` (Build `26300`, GA `2026-09-29`): Home/Pro/Workstations/Pro Edu until `2028-10-10`; Enterprise/Education until `2029-10-09`; `24H2` Home/Pro ended `2026-10-13`.
+  - Windows 11 `LTSC 2024`: Enterprise LTSC until `2029-10-09`; IoT Enterprise LTSC until `2034-10-10` (binary-equivalent to Enterprise, up to `6 TB` RAM on x64/ARM64; optional `2 GB` min embedded RAM).
+  - Windows 10 `22H2`: mainstream support ended `2025-10-14` (consumer ESU through `2027-10-12`, commercial ESU up to `2028-10-10`).
+  - Windows 10 `LTSC 2021`: mainstream ends `2027-01-12`; paid ESU (available since `2026-09-01`) up to `2030-01-08`; IoT LTSC 2021 extended support ends `2032-01-13`.
+- **Live site / 在线站点（部署后）**：https://r3v01nter.github.io/windows-editions/
+- **Offline single-file build / 离线单文件**：直接用浏览器打开 `index.html`。
 
-## 中文介绍
+## Features / 核心功能
 
-**Windows Editions Guide（Windows 版本指南）** 是一个面向 Windows 10 和 Windows 11 的交互式版本参考工具，帮助用户了解不同版本的功能差异、产品定位、适用场景与生命周期信息。
+- **Decision-first homepage / 首页速选器**：30 秒交互式速选（家庭 / 开发办公 / 专用设备），实时响应顶栏 `Win 11 / Win 10` 切换，附 3 个一键对比预设（`Home vs Pro`、`Enterprise vs LTSC`、`LTSC vs IoT`）。
+- **Semantic icons & grouped catalog / 语义图标与受众分组**：8 套统一线宽角色图标＋克制身份色（顶栏保留 4 格 Windows Logo）；目录按「个人与办公 / 组织与教育 / 长期固定通道」分组展示，消除孤儿空位。
+- **Grouped feature matrix & inline ESU / 分组矩阵与 ESU 标注**：5 组清晰分隔、首列固定横滑、真实「仅看差异」过滤，Windows 10 直接内联标出 `ESU` / `ESU → 2030`。
+- **Shareable compare URL / 可分享对比链接**：`#/compare/w11-home,w11-pro` 支持直开与「复制链接」，`Pro` vs `Pro Education` 如实展示授权渠道与教育默认配置差异。
+- **Full keyboard & mobile support / 键盘无障碍与移动端**：`Ctrl+K` 搜索支持拼音/缩写容错与 `↑ / ↓ / Enter` 选择；弹窗具备完整 `Tab` 焦点陷阱与 `Esc` 关闭；手机端点击对比摘要 `已选 N/3 ⌃` 可展开底部管理抽屉。
+- **Bilingual & 3-state theme / 双语与三态主题**：`中文 / EN`、`跟随系统 / 浅色 / 深色`，同步更新浏览器 `theme-color`。
 
-### 你可以在这里
+![Edition catalog grouped view](assets/preview-catalog.png)
 
-- **查看版本详情**：了解 Home、Pro、Enterprise、Education、LTSC 等版本类别的主要定位。
-- **并排比较版本**：通过卡片视图快速浏览所选版本的特点。
-- **检查功能差异**：使用功能矩阵对比常见功能与管理能力。
-- **回顾版本历史**：查看 Windows 版本演进与支持状态相关信息。
-- **辅助版本选择**：通过选型向导，根据需求缩小选择范围。
-- **切换语言与主题**：支持中文 / English，以及浅色、深色和跟随系统主题。
+## Build from source / 本地构建
 
-### 项目原则
+```bash
+node assemble.js
+```
 
-- 优先参考 Microsoft 官方文档与生命周期资料。
-- 明确区分版本功能、许可条件与支持状态；具体能力可能因版本、设备、许可和部署方式而异。
-- 将复杂的版本信息整理成更容易浏览和比较的界面。
+Generates `index.html` and `data/editions.json` (plus a local `store-concept.html` alias excluded via `.gitignore`) from the single source of truth in `src/`:
 
-> **注意：** 本项目是独立的参考工具，并非 Microsoft 官方产品。版本功能、系统要求和支持状态可能变化；请以 Microsoft 最新官方资料及实际许可条款为准。
+```text
+src/
+  index-template.html
+  styles.css
+  data.js
+  app.js
+assets/
+  preview-light.png
+  preview-dark.png
+  preview-catalog.png
+  preview-mobile.png
+data/
+  editions.json
+assemble.js
+serve.js
+robots.txt
+sitemap.xml
+```
 
-## English
+Optional local preview server:
 
-**Windows Editions Guide** is an interactive reference for Windows 10 and Windows 11. It helps users understand edition differences, intended use, feature availability, and support lifecycle information.
+```bash
+node serve.js
+```
 
-### What it offers
+## Disclaimer / 免责声明
 
-- **Edition details** — Review the positioning and key characteristics of editions such as Home, Pro, Enterprise, Education, and LTSC.
-- **Side-by-side comparison** — Browse selected editions in a card-based view.
-- **Feature matrix** — Compare common features and management capabilities across editions.
-- **Release history** — Explore Windows version milestones and related support information.
-- **Edition advisor** — Narrow down edition options based on your needs.
-- **Bilingual interface and themes** — Switch between Chinese and English, with light, dark, and system theme options.
-
-### Project principles
-
-- Prefer Microsoft documentation and official lifecycle information as reference sources.
-- Distinguish edition features from licensing requirements and support status; availability can vary by version, device, license, and deployment.
-- Present complex edition information in a format that is easier to explore and compare.
-
-> **Disclaimer:** This is an independent reference project, not an official Microsoft product. Features, system requirements, and support status can change. Always consult the latest Microsoft documentation and applicable license terms.
-
-## Links
-
-- **Live website:** https://r3v01nter.github.io/windows-editions/
-- **Source code:** https://github.com/r3v01nter/windows-editions
+Independent unofficial reference tool, not affiliated with Microsoft Corporation. Verify final licensing, hardware compatibility, and lifecycle dates on [Microsoft Learn](https://learn.microsoft.com/en-us/lifecycle/).
