@@ -56,7 +56,7 @@
       diffOnly: '仅看差异', maxRam: '最大内存', cpuSockets: 'CPU 插槽', logicalCores: '逻辑核心', support: '支持状态',
       reqTitle: '最低系统要求', capTitle: '核心功能覆盖', exclTitle: '不包含什么',
       themeSystem: '跟随系统', themeLight: '浅色外观', themeDark: '深色外观',
-      footerNote: '非官方独立参考工具，与 Microsoft 无隶属关系 · 数据核对 2026-12-26',
+      footerNote: '非官方独立参考工具，与 Microsoft 无隶属关系 · 数据核对 <span style="white-space:nowrap">2026-12-26</span>',
       footerNotes: '数据说明', footerMs: '微软官网 ↗',
       max3: '最多同时对比 3 个版本，请先移除一个。', min2: '至少选择 2 个版本再对比。', cleared: '已清空对比。',
       selectedPrefix: '已选', channel: '授权渠道', updateCycle: '更新节奏',
@@ -96,7 +96,7 @@
       diffOnly: 'Differences only', maxRam: 'Max RAM', cpuSockets: 'CPU sockets', logicalCores: 'Logical cores', support: 'Support',
       reqTitle: 'Minimum requirements', capTitle: 'Core capabilities', exclTitle: 'Not included',
       themeSystem: 'System', themeLight: 'Light', themeDark: 'Dark',
-      footerNote: 'Independent unofficial reference, not affiliated with Microsoft · Verified 2026-12-26',
+      footerNote: 'Independent unofficial reference, not affiliated with Microsoft · Verified <span style="white-space:nowrap">2026-12-26</span>',
       footerNotes: 'Data notes', footerMs: 'Microsoft ↗',
       max3: 'Up to 3 editions can be compared. Remove one first.', min2: 'Select at least 2 editions to compare.', cleared: 'Comparison cleared.',
       selectedPrefix: 'Selected', channel: 'Channel', updateCycle: 'Updates',
@@ -835,8 +835,8 @@
 
   function commitView(view, skipHistory = false) {
     state.view = view;
-    if (view !== 'search') { els.searchInput.value = ''; els.searchClear.hidden = true; }
-    else { els.searchInput.value = state.search; els.searchClear.hidden = !state.search; }
+    if (view !== 'search') { els.searchInput.value = ''; syncSearchState(''); }
+    else { els.searchInput.value = state.search; syncSearchState(state.search); }
     const renderMap = { home: renderHome, store: renderStore, matrix: renderMatrix, search: renderSearch, detail: renderDetail, wizard: renderWizard };
     renderMap[view]?.();
     Object.entries(els.views).forEach(([k, el]) => {
@@ -1022,7 +1022,7 @@
     if (e.target.closest('#searchClear')) { els.searchInput.value = ''; syncSearchState(''); els.searchInput.focus(); openSuggest(''); return; }
     if (e.target.closest('#searchCancel')) { els.topbar.classList.remove('s-open'); closeSuggest(); return; }
     if (e.target.closest('#backTop')) { els.workspace.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    if (!e.target.closest('.search-wrap')) closeSuggest();
+    if (!e.target.closest('.search-wrap')) { closeSuggest(); els.topbar.classList.remove('s-open'); }
   });
 
   document.addEventListener('change', (e) => {
