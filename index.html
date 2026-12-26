@@ -203,6 +203,7 @@ body.dock-open .page { padding-bottom: 108px; }
 .s-clear svg { width: 14px; height: 14px; }
 .s-kbd { flex-shrink: 0; padding: 2px 6px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface-2); color: var(--muted); font: 12px/1.2 var(--font); white-space: nowrap; }
 .search-cancel { display: none; min-width: 52px; min-height: 44px; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--brand); font-weight: 600; font-size: 14px; }
+.icon-btn.search-toggle { display: none; }
 
 .suggest {
   position: absolute; top: calc(100% + 6px); right: 0; z-index: 90; width: min(400px, calc(100vw - 24px));
@@ -532,7 +533,28 @@ body.dock-open .back-top { bottom: 86px; }
 .toast.show { opacity: 1; transform: translateY(0); }
 
 .mobile-nav { display: none; }
-.mobile-os-bar { display: none; }
+.matrix-sub-mob, .m-view-seg, .m-matrix-cards { display: none; }
+.matrix-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.m-view-seg { display: none; height: 44px; padding: 0; background: var(--track); border: 1px solid var(--line); border-radius: var(--r-ctl); overflow: hidden; }
+.m-view-seg button { min-width: 56px; min-height: 44px; height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
+.m-view-seg button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-xs); }
+.m-grp + .m-grp { margin-top: 18px; }
+.m-grp-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 8px 2px; letter-spacing: .01em; }
+.m-feat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 12px; box-shadow: var(--shadow-xs); }
+.m-feat + .m-feat { margin-top: 8px; }
+.m-feat.same { opacity: .82; }
+.m-feat-title { font-size: 13.5px; font-weight: 650; color: var(--text); margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+.m-feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.m-cell { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); text-align: left; min-width: 0; }
+.m-cell.stack { flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; padding: 8px 9px; }
+.m-cell:active { background: var(--surface-3); }
+.m-cell-name { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-cell.stack .m-cell-name { max-width: 100%; }
+.m-cell-val { flex-shrink: 0; font-size: 12px; font-weight: 650; text-align: right; }
+.m-cell.stack .m-cell-val { text-align: left; }
+.m-cell-val .badge { min-height: 22px; padding: 1px 6px; font-size: 12px; }
+.m-cell-val .sup-stack { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px; }
+.m-cell-val .esu-tag { font-size: 12px; padding: 1px 5px; }
 
 /* ---------------- Responsive Breakpoints ---------------- */
 @media (min-width: 1560px) {
@@ -555,21 +577,38 @@ body.dock-open .back-top { bottom: 86px; }
 }
 @media (max-width: 820px), (orientation: landscape) and (max-height: 500px) and (max-width: 960px) {
   :root { --top-h: 56px; }
-  .top-nav, .os-switch, .lang-btn { display: none; }
-  .topbar { padding: 0 10px; gap: 6px; }
+  .top-nav, .lang-btn, .search-wrap { display: none; }
+  .icon-btn.search-toggle { display: grid; }
+  .topbar { padding: 0 8px 0 12px; gap: 6px; justify-content: space-between; }
+  .brand { min-width: 0; gap: 7px; padding: 0 4px; }
   .brand-name { font-size: 13.5px; }
-  .search-wrap { flex: 1 1 auto; min-width: 0; }
+  .top-actions { gap: 2px; margin-left: auto; }
+  .os-switch { height: 44px; padding: 0; }
+  .os-long { display: none; }
+  .os-short { display: inline; }
+  .os-btn { min-width: 40px; padding: 0 10px; font-size: 13px; }
+  .topbar.s-open .brand, .topbar.s-open .top-actions { display: none; }
+  .topbar.s-open .search-wrap { display: block; flex: 1 1 auto; min-width: 0; margin-left: 0; }
+  .topbar.s-open .search-cancel { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .search-box { height: 44px; }
   .search-box input { height: 44px; font-size: 16px; }
-  .topbar.s-open .brand, .topbar.s-open .top-actions { display: none; }
-  .topbar.s-open .search-cancel { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .suggest { position: fixed; top: 60px; left: 8px; right: 8px; width: auto; z-index: 100; }
   .page { padding: 14px 16px calc(92px + env(safe-area-inset-bottom, 0px)); }
   body.dock-open .page { padding-bottom: calc(152px + env(safe-area-inset-bottom, 0px)); }
   .hero { padding: 6px 0 4px; gap: 18px; }
-  .mobile-os-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; padding: 3px; background: var(--track); border: 1px solid var(--line); border-radius: var(--r-card); margin-bottom: 14px; }
-  .mobile-os-bar button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
-  .mobile-os-bar button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-xs); }
+  .matrix-sub-desk { display: none; }
+  .matrix-sub-mob { display: block; }
+  .m-view-seg { display: inline-flex; }
+  .matrix-page.mode-cards .m-matrix-cards { display: block; }
+  .matrix-page.mode-cards .m-matrix-table { display: none; }
+  .matrix-page.mode-table .m-matrix-cards { display: none; }
+  .matrix-page.mode-table .m-matrix-table { display: block; }
+  .matrix-table { table-layout: fixed; min-width: 680px; }
+  .matrix-table thead th:first-child, .matrix-table tbody th:not([colspan]) { width: 92px; max-width: 92px; white-space: normal; word-break: break-word; font-size: 12px; line-height: 1.3; padding: 8px 6px; }
+  .matrix-table tr.group-row th { width: auto; max-width: none; white-space: nowrap; }
+  .matrix-table td { padding: 9px 10px; }
+  .matrix-page .preset-strip { flex-wrap: wrap; gap: 6px; }
+  .matrix-page .preset-label { flex: 0 0 100%; }
   .preset-block { display: block; width: 100%; margin-top: 12px; }
   .preset-head { margin-bottom: 4px; }
   .preset-strip { flex-wrap: wrap; gap: 6px; }
@@ -594,7 +633,7 @@ body.dock-open .back-top { bottom: 86px; }
   body.dock-open .back-top { bottom: calc(136px + env(safe-area-inset-bottom, 0px)); }
   .toast { left: 16px; right: 16px; text-align: center; }
   .modal-layer { padding: 8px; }
-  .w-opts, .w-picks, .cap-grid, .req-list { grid-template-columns: 1fr; }
+  .w-opts, .w-picks, .cap-grid, .req-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .hero { gap: 14px; }
@@ -622,8 +661,13 @@ body.dock-open .back-top { bottom: 86px; }
   .dock-chips { display: none; }
   .dock-summary { display: inline-flex; }
   .card-actions .btn { flex: 1 1 0; min-width: 0; padding: 0 12px; }
-  .compare-table { min-width: 440px; }
-  .compare-table th:first-child { width: 38%; }
+  .compare-table { min-width: 340px; }
+  .compare-table th:first-child, .compare-table tbody th:not([colspan]) { width: 78px; max-width: 78px; white-space: normal; word-break: break-word; font-size: 12px; line-height: 1.3; padding: 8px 6px; }
+  .compare-table td { padding: 9px 6px; font-size: 12.5px; }
+  .compare-table .badge { padding: 2px 6px; white-space: nowrap; font-size: 12px; line-height: 1.25; }
+  .compare-table tr.group-row th { width: auto; max-width: none; white-space: nowrap; }
+  #compareModal { align-items: flex-end; padding: 0; }
+  #compareModal .modal-panel { width: 100%; max-height: 90dvh; border-radius: 16px 16px 0 0; border-left: 0; border-right: 0; border-bottom: 0; animation: sheetUp 260ms var(--ease) both; }
   .site-footer { margin-top: 24px; padding-top: 14px; font-size: 12px; gap: 4px 12px; }
 }
 @media (max-width: 420px) {
@@ -635,6 +679,10 @@ body.dock-open .back-top { bottom: 86px; }
   .preset-chip { padding: 0 9px; font-size: 12px; }
   .qp-head strong { font-size: 15px; }
   .os-card-actions .btn-primary, .os-card-actions .btn-secondary { padding: 0 12px; font-size: 13px; }
+}
+@media (max-width: 340px) {
+  .brand-name { display: none; }
+  .m-feat-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 960px) {
   :root { --top-h: 48px; }
@@ -690,6 +738,7 @@ body.dock-open .back-top { bottom: 86px; }
         <button class="os-btn" type="button" data-os="11" aria-pressed="true"><span class="os-long">Win 11</span><span class="os-short">11</span></button>
         <button class="os-btn" type="button" data-os="10" aria-pressed="false"><span class="os-long">Win 10</span><span class="os-short">10</span></button>
       </div>
+      <button class="icon-btn search-toggle" id="searchToggle" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg></button>
       <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
       <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Theme"></button>
     </div>
@@ -1240,6 +1289,8 @@ window.WE_DATA = {
       w11Sub: '共 8 个版本，当前主线 26H2（Build 26300，2026-09-29 发布）。',
       w10Sub: '常规 22H2 已于 2025-10-14 结束支持；仅 LTSC 仍按独立周期维护。',
       matrixSub: '一屏横向对照全部版本的核心功能与硬件上限（可左右滑动，首列固定）。',
+      matrixSubMob: '点选任一版本查看详情，可切换「卡片 / 表格」视图。',
+      viewCards: '卡片', viewTable: '表格',
       searchPrefix: '搜索', versionsUnit: '个版本', diffUnit: '项存在差异', startCmp: '开始对比',
       cmpFoot: '最多同时对比 3 个版本 · 同硬件运行速度基本一致 · 数据核对 2026-12-26',
       close: '关闭', noneDiff: '所选版本在这些项目上完全一致。',
@@ -1280,6 +1331,8 @@ window.WE_DATA = {
       w11Sub: '8 editions on current 26H2 branch (Build 26300, GA 2026-09-29).',
       w10Sub: 'Standard 22H2 ended 2025-10-14; only LTSC keeps separate lifecycles.',
       matrixSub: 'Compare every edition at a glance (scroll horizontally; first column stays pinned).',
+      matrixSubMob: 'Tap any edition for details, or switch between Cards and Table.',
+      viewCards: 'Cards', viewTable: 'Table',
       searchPrefix: 'Search', versionsUnit: 'editions', diffUnit: 'differences', startCmp: 'Compare',
       cmpFoot: 'Compare up to 3 editions · Same hardware runs equally fast · Verified 2026-12-26',
       close: 'Close', noneDiff: 'Selected editions match on every row shown.',
@@ -1316,7 +1369,7 @@ window.WE_DATA = {
     return base;
   };
 
-  const state = Object.assign(loadPrefs(), { view: 'home', detailId: null, search: '', lastList: { view: 'store', os: '11', filter: 'common', q: '' } });
+  const state = Object.assign(loadPrefs(), { view: 'home', detailId: null, search: '', matrixMode: 'cards', lastList: { view: 'store', os: '11', filter: 'common', q: '' } });
   const save = () => {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
@@ -1363,11 +1416,12 @@ window.WE_DATA = {
 
   const syncSearchPlaceholder = () => {
     const narrow = window.matchMedia('(max-width: 820px)').matches;
-    const tiny = window.matchMedia('(max-width: 420px)').matches;
+    const tiny = window.matchMedia('(max-width: 390px)').matches;
     els.brandName.textContent = tiny ? t('brandShort') : t('brand');
     const ph = narrow ? t('searchPhShort') : t('searchPh');
     els.searchInput.placeholder = ph;
     els.searchInput.setAttribute('aria-label', t('searchPh'));
+    $('#searchToggle')?.setAttribute('aria-label', t('searchPh'));
   };
   const syncSearchState = (val = els.searchInput.value) => {
     els.searchClear.hidden = !val.length;
@@ -1431,12 +1485,6 @@ window.WE_DATA = {
         <a href="${D.meta.links.msWindows}" target="_blank" rel="noopener noreferrer">${t('footerMs')}</a>
       </div>
     </footer>`;
-
-  const mobileOsBar = () => `
-    <div class="mobile-os-bar" role="group">
-      <button type="button" class="${state.os === '11' ? 'active' : ''}" data-os="11">Windows 11</button>
-      <button type="button" class="${state.os === '10' ? 'active' : ''}" data-os="10">Windows 10</button>
-    </div>`;
 
   /* ---------------- Views ---------------- */
   function renderHome() {
@@ -1557,7 +1605,6 @@ window.WE_DATA = {
       ? [[`8`, t('versionsUnit')], ['2028-10', '26H2 Home/Pro'], ['2034-10', 'IoT LTSC 2024']]
       : [['7', t('versionsUnit')], ['2025-10-14', '22H2 EOS', true], ['2027-01-12', 'LTSC 2021']];
     els.views.store.innerHTML = `<div class="page">
-      ${mobileOsBar()}
       <header class="page-head">
         <div>
           <h1>Windows ${state.os} ${t('navCatalog')}</h1>
@@ -1597,7 +1644,7 @@ window.WE_DATA = {
     const byGroup = (gs) => D.matrixRows.filter((r) => gs.includes(r.group)).map(capRow);
     const groups = [
       { title: t('mGrpLife'), rows: [
-        { label: t('support'), same: eds.every((e) => pick(e, includeMeta ? 'supportLabel' : 'supportShort') === pick(eds[0], includeMeta ? 'supportLabel' : 'supportShort')), cells: eds.map((e) => supportCell(e, includeMeta)) },
+        { label: t('support'), stack: true, same: eds.every((e) => pick(e, includeMeta ? 'supportLabel' : 'supportShort') === pick(eds[0], includeMeta ? 'supportLabel' : 'supportShort')), cells: eds.map((e) => supportCell(e, includeMeta)) },
         ...(includeMeta ? [
           { label: t('channel'), same: eds.every((e) => pick(e, 'channels') === pick(eds[0], 'channels')), cells: eds.map((e) => esc(pick(e, 'channels'))) },
           { label: t('updateCycle'), same: eds.every((e) => pick(e, 'update') === pick(eds[0], 'update')), cells: eds.map((e) => esc(pick(e, 'update'))) }
@@ -1621,21 +1668,34 @@ window.WE_DATA = {
     const bodyHTML = groups.map((g) => {
       const visible = state.diffOnly ? g.rows.filter((r) => !r.same) : g.rows;
       if (!visible.length) return '';
-      return `<tr class="group-row"><th scope="colgroup">${g.title}</th><td colspan="${eds.length}"></td></tr>` +
+      return `<tr class="group-row"><th scope="colgroup" colspan="${eds.length + 1}">${g.title}</th></tr>` +
         visible.map((r) => `<tr class="${r.same ? 'same' : 'diff'}"><th scope="row">${r.label}</th>${r.cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
     }).join('');
-    els.views.matrix.innerHTML = `<div class="page">
-      ${mobileOsBar()}
+    const cardHTMLMob = groups.map((g) => {
+      const visible = state.diffOnly ? g.rows.filter((r) => !r.same) : g.rows;
+      if (!visible.length) return '';
+      return `<section class="m-grp"><h2 class="m-grp-title">${g.title}</h2>` +
+        visible.map((r) => `<div class="m-feat${r.same ? ' same' : ''}"><div class="m-feat-title">${r.label}</div><div class="m-feat-grid">${eds.map((e, i) => `<button class="m-cell${r.stack ? ' stack' : ''}" type="button" data-detail="${e.id}"><span class="m-cell-name"><i class="ed-dot" style="--dot:${e.color}" aria-hidden="true"></i>${esc(pick(e, 'short'))}</span><span class="m-cell-val">${r.cells[i]}</span></button>`).join('')}</div></div>`).join('') +
+        `</section>`;
+    }).join('');
+    els.views.matrix.innerHTML = `<div class="page matrix-page mode-${state.matrixMode}">
       <header class="page-head">
         <div>
           <h1>Windows ${state.os} ${t('navMatrix')}</h1>
-          <p>${t('matrixSub')}</p>
+          <p class="matrix-sub-desk">${t('matrixSub')}</p>
+          <p class="matrix-sub-mob">${t('matrixSubMob')}</p>
         </div>
-        <label class="toggle">
-          <input type="checkbox" data-diff-toggle ${state.diffOnly ? 'checked' : ''}>
-          <span class="toggle-track" aria-hidden="true"><i></i></span>
-          <span>${t('diffOnly')}</span>
-        </label>
+        <div class="matrix-controls">
+          <div class="m-view-seg" role="group">
+            <button type="button" class="${state.matrixMode === 'cards' ? 'active' : ''}" data-matrix-mode="cards">${t('viewCards')}</button>
+            <button type="button" class="${state.matrixMode === 'table' ? 'active' : ''}" data-matrix-mode="table">${t('viewTable')}</button>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" data-diff-toggle ${state.diffOnly ? 'checked' : ''}>
+            <span class="toggle-track" aria-hidden="true"><i></i></span>
+            <span>${t('diffOnly')}</span>
+          </label>
+        </div>
       </header>
       <div class="preset-strip" style="margin:0 0 14px">
         <span class="preset-label">${t('presetsLabel')}:</span>
@@ -1644,8 +1704,9 @@ window.WE_DATA = {
         <button class="preset-chip" type="button" data-preset="w${state.os}-ltsc,w${state.os}-iot">LTSC vs IoT</button>
       </div>
       <p class="truth-line">${t('truthNote')}</p>
-      <div class="table-wrap"><div class="table-scroll" tabindex="0">
-        <table class="data-table">
+      <div class="m-matrix-cards">${cardHTMLMob}</div>
+      <div class="table-wrap m-matrix-table"><div class="table-scroll" tabindex="0">
+        <table class="data-table matrix-table">
           <thead><tr><th></th>${eds.map((e) => `<th><button class="col-link" type="button" data-detail="${e.id}"><i class="ed-dot" style="--dot:${e.color}" aria-hidden="true"></i>${esc(pick(e, 'short'))}</button></th>`).join('')}</tr></thead>
           <tbody>${bodyHTML}</tbody>
         </table>
@@ -1670,7 +1731,6 @@ window.WE_DATA = {
     const q = state.search.trim();
     const list = matchEditions(state.os, q);
     els.views.search.innerHTML = `<div class="page">
-      ${mobileOsBar()}
       <header class="page-head">
         <div>
           <h1>${t('searchPrefix')}: “${esc(q)}”</h1>
@@ -1846,7 +1906,7 @@ window.WE_DATA = {
     const bodyHTML = groups.map((g) => {
       const visible = state.diffOnly ? g.rows.filter((r) => !r.same) : g.rows;
       if (!visible.length) return '';
-      return `<tr class="group-row"><th scope="colgroup">${g.title}</th><td colspan="${eds.length}"></td></tr>` +
+      return `<tr class="group-row"><th scope="colgroup" colspan="${eds.length + 1}">${g.title}</th></tr>` +
         visible.map((r) => `<tr class="${r.same ? 'same' : 'diff'}"><th scope="row">${r.label}</th>${r.cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
     }).join('');
     $('#compareBody').innerHTML = `
@@ -2192,6 +2252,14 @@ window.WE_DATA = {
       state.lang = state.lang === 'zh' ? 'en' : 'zh';
       save(); renderCurrent(); return;
     }
+    if (e.target.closest('#searchToggle')) {
+      els.topbar.classList.add('s-open');
+      els.searchInput.focus();
+      openSuggest(els.searchInput.value);
+      return;
+    }
+    const mMode = e.target.closest('[data-matrix-mode]');
+    if (mMode) { state.matrixMode = mMode.dataset.matrixMode; renderMatrix(); return; }
     if (e.target.closest('#searchClear')) { els.searchInput.value = ''; syncSearchState(''); els.searchInput.focus(); openSuggest(''); return; }
     if (e.target.closest('#searchCancel')) { els.topbar.classList.remove('s-open'); closeSuggest(); return; }
     if (e.target.closest('#backTop')) { els.workspace.scrollTo({ top: 0, behavior: 'smooth' }); return; }

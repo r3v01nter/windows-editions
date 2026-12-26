@@ -71,6 +71,8 @@
       w11Sub: '共 8 个版本，当前主线 26H2（Build 26300，2026-09-29 发布）。',
       w10Sub: '常规 22H2 已于 2025-10-14 结束支持；仅 LTSC 仍按独立周期维护。',
       matrixSub: '一屏横向对照全部版本的核心功能与硬件上限（可左右滑动，首列固定）。',
+      matrixSubMob: '点选任一版本查看详情，可切换「卡片 / 表格」视图。',
+      viewCards: '卡片', viewTable: '表格',
       searchPrefix: '搜索', versionsUnit: '个版本', diffUnit: '项存在差异', startCmp: '开始对比',
       cmpFoot: '最多同时对比 3 个版本 · 同硬件运行速度基本一致 · 数据核对 2026-12-26',
       close: '关闭', noneDiff: '所选版本在这些项目上完全一致。',
@@ -111,6 +113,8 @@
       w11Sub: '8 editions on current 26H2 branch (Build 26300, GA 2026-09-29).',
       w10Sub: 'Standard 22H2 ended 2025-10-14; only LTSC keeps separate lifecycles.',
       matrixSub: 'Compare every edition at a glance (scroll horizontally; first column stays pinned).',
+      matrixSubMob: 'Tap any edition for details, or switch between Cards and Table.',
+      viewCards: 'Cards', viewTable: 'Table',
       searchPrefix: 'Search', versionsUnit: 'editions', diffUnit: 'differences', startCmp: 'Compare',
       cmpFoot: 'Compare up to 3 editions · Same hardware runs equally fast · Verified 2026-12-26',
       close: 'Close', noneDiff: 'Selected editions match on every row shown.',
@@ -147,7 +151,7 @@
     return base;
   };
 
-  const state = Object.assign(loadPrefs(), { view: 'home', detailId: null, search: '', lastList: { view: 'store', os: '11', filter: 'common', q: '' } });
+  const state = Object.assign(loadPrefs(), { view: 'home', detailId: null, search: '', matrixMode: 'cards', lastList: { view: 'store', os: '11', filter: 'common', q: '' } });
   const save = () => {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
@@ -194,11 +198,12 @@
 
   const syncSearchPlaceholder = () => {
     const narrow = window.matchMedia('(max-width: 820px)').matches;
-    const tiny = window.matchMedia('(max-width: 420px)').matches;
+    const tiny = window.matchMedia('(max-width: 390px)').matches;
     els.brandName.textContent = tiny ? t('brandShort') : t('brand');
     const ph = narrow ? t('searchPhShort') : t('searchPh');
     els.searchInput.placeholder = ph;
     els.searchInput.setAttribute('aria-label', t('searchPh'));
+    $('#searchToggle')?.setAttribute('aria-label', t('searchPh'));
   };
   const syncSearchState = (val = els.searchInput.value) => {
     els.searchClear.hidden = !val.length;
@@ -262,12 +267,6 @@
         <a href="${D.meta.links.msWindows}" target="_blank" rel="noopener noreferrer">${t('footerMs')}</a>
       </div>
     </footer>`;
-
-  const mobileOsBar = () => `
-    <div class="mobile-os-bar" role="group">
-      <button type="button" class="${state.os === '11' ? 'active' : ''}" data-os="11">Windows 11</button>
-      <button type="button" class="${state.os === '10' ? 'active' : ''}" data-os="10">Windows 10</button>
-    </div>`;
 
   /* ---------------- Views ---------------- */
   function renderHome() {
@@ -388,7 +387,6 @@
       ? [[`8`, t('versionsUnit')], ['2028-10', '26H2 Home/Pro'], ['2034-10', 'IoT LTSC 2024']]
       : [['7', t('versionsUnit')], ['2025-10-14', '22H2 EOS', true], ['2027-01-12', 'LTSC 2021']];
     els.views.store.innerHTML = `<div class="page">
-      ${mobileOsBar()}
       <header class="page-head">
         <div>
           <h1>Windows ${state.os} ${t('navCatalog')}</h1>
@@ -428,7 +426,7 @@
     const byGroup = (gs) => D.matrixRows.filter((r) => gs.includes(r.group)).map(capRow);
     const groups = [
       { title: t('mGrpLife'), rows: [
-        { label: t('support'), same: eds.every((e) => pick(e, includeMeta ? 'supportLabel' : 'supportShort') === pick(eds[0], includeMeta ? 'supportLabel' : 'supportShort')), cells: eds.map((e) => supportCell(e, includeMeta)) },
+        { label: t('support'), stack: true, same: eds.every((e) => pick(e, includeMeta ? 'supportLabel' : 'supportShort') === pick(eds[0], includeMeta ? 'supportLabel' : 'supportShort')), cells: eds.map((e) => supportCell(e, includeMeta)) },
         ...(includeMeta ? [
           { label: t('channel'), same: eds.every((e) => pick(e, 'channels') === pick(eds[0], 'channels')), cells: eds.map((e) => esc(pick(e, 'channels'))) },
           { label: t('updateCycle'), same: eds.every((e) => pick(e, 'update') === pick(eds[0], 'update')), cells: eds.map((e) => esc(pick(e, 'update'))) }
@@ -452,21 +450,34 @@
     const bodyHTML = groups.map((g) => {
       const visible = state.diffOnly ? g.rows.filter((r) => !r.same) : g.rows;
       if (!visible.length) return '';
-      return `<tr class="group-row"><th scope="colgroup">${g.title}</th><td colspan="${eds.length}"></td></tr>` +
+      return `<tr class="group-row"><th scope="colgroup" colspan="${eds.length + 1}">${g.title}</th></tr>` +
         visible.map((r) => `<tr class="${r.same ? 'same' : 'diff'}"><th scope="row">${r.label}</th>${r.cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
     }).join('');
-    els.views.matrix.innerHTML = `<div class="page">
-      ${mobileOsBar()}
+    const cardHTMLMob = groups.map((g) => {
+      const visible = state.diffOnly ? g.rows.filter((r) => !r.same) : g.rows;
+      if (!visible.length) return '';
+      return `<section class="m-grp"><h2 class="m-grp-title">${g.title}</h2>` +
+        visible.map((r) => `<div class="m-feat${r.same ? ' same' : ''}"><div class="m-feat-title">${r.label}</div><div class="m-feat-grid">${eds.map((e, i) => `<button class="m-cell${r.stack ? ' stack' : ''}" type="button" data-detail="${e.id}"><span class="m-cell-name"><i class="ed-dot" style="--dot:${e.color}" aria-hidden="true"></i>${esc(pick(e, 'short'))}</span><span class="m-cell-val">${r.cells[i]}</span></button>`).join('')}</div></div>`).join('') +
+        `</section>`;
+    }).join('');
+    els.views.matrix.innerHTML = `<div class="page matrix-page mode-${state.matrixMode}">
       <header class="page-head">
         <div>
           <h1>Windows ${state.os} ${t('navMatrix')}</h1>
-          <p>${t('matrixSub')}</p>
+          <p class="matrix-sub-desk">${t('matrixSub')}</p>
+          <p class="matrix-sub-mob">${t('matrixSubMob')}</p>
         </div>
-        <label class="toggle">
-          <input type="checkbox" data-diff-toggle ${state.diffOnly ? 'checked' : ''}>
-          <span class="toggle-track" aria-hidden="true"><i></i></span>
-          <span>${t('diffOnly')}</span>
-        </label>
+        <div class="matrix-controls">
+          <div class="m-view-seg" role="group">
+            <button type="button" class="${state.matrixMode === 'cards' ? 'active' : ''}" data-matrix-mode="cards">${t('viewCards')}</button>
+            <button type="button" class="${state.matrixMode === 'table' ? 'active' : ''}" data-matrix-mode="table">${t('viewTable')}</button>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" data-diff-toggle ${state.diffOnly ? 'checked' : ''}>
+            <span class="toggle-track" aria-hidden="true"><i></i></span>
+            <span>${t('diffOnly')}</span>
+          </label>
+        </div>
       </header>
       <div class="preset-strip" style="margin:0 0 14px">
         <span class="preset-label">${t('presetsLabel')}:</span>
@@ -475,8 +486,9 @@
         <button class="preset-chip" type="button" data-preset="w${state.os}-ltsc,w${state.os}-iot">LTSC vs IoT</button>
       </div>
       <p class="truth-line">${t('truthNote')}</p>
-      <div class="table-wrap"><div class="table-scroll" tabindex="0">
-        <table class="data-table">
+      <div class="m-matrix-cards">${cardHTMLMob}</div>
+      <div class="table-wrap m-matrix-table"><div class="table-scroll" tabindex="0">
+        <table class="data-table matrix-table">
           <thead><tr><th></th>${eds.map((e) => `<th><button class="col-link" type="button" data-detail="${e.id}"><i class="ed-dot" style="--dot:${e.color}" aria-hidden="true"></i>${esc(pick(e, 'short'))}</button></th>`).join('')}</tr></thead>
           <tbody>${bodyHTML}</tbody>
         </table>
@@ -501,7 +513,6 @@
     const q = state.search.trim();
     const list = matchEditions(state.os, q);
     els.views.search.innerHTML = `<div class="page">
-      ${mobileOsBar()}
       <header class="page-head">
         <div>
           <h1>${t('searchPrefix')}: “${esc(q)}”</h1>
@@ -677,7 +688,7 @@
     const bodyHTML = groups.map((g) => {
       const visible = state.diffOnly ? g.rows.filter((r) => !r.same) : g.rows;
       if (!visible.length) return '';
-      return `<tr class="group-row"><th scope="colgroup">${g.title}</th><td colspan="${eds.length}"></td></tr>` +
+      return `<tr class="group-row"><th scope="colgroup" colspan="${eds.length + 1}">${g.title}</th></tr>` +
         visible.map((r) => `<tr class="${r.same ? 'same' : 'diff'}"><th scope="row">${r.label}</th>${r.cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
     }).join('');
     $('#compareBody').innerHTML = `
@@ -1023,6 +1034,14 @@
       state.lang = state.lang === 'zh' ? 'en' : 'zh';
       save(); renderCurrent(); return;
     }
+    if (e.target.closest('#searchToggle')) {
+      els.topbar.classList.add('s-open');
+      els.searchInput.focus();
+      openSuggest(els.searchInput.value);
+      return;
+    }
+    const mMode = e.target.closest('[data-matrix-mode]');
+    if (mMode) { state.matrixMode = mMode.dataset.matrixMode; renderMatrix(); return; }
     if (e.target.closest('#searchClear')) { els.searchInput.value = ''; syncSearchState(''); els.searchInput.focus(); openSuggest(''); return; }
     if (e.target.closest('#searchCancel')) { els.topbar.classList.remove('s-open'); closeSuggest(); return; }
     if (e.target.closest('#backTop')) { els.workspace.scrollTo({ top: 0, behavior: 'smooth' }); return; }
