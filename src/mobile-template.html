@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Windows 11 与 Windows 10 版本选择指南（手机版）：无虚构跑分，按支持周期时间轴、核心差异结论、硬件上限与官方渠道快速选型。">
+<meta name="description" content="Windows 11 与 Windows 10 版本选择指南（手机版）：无虚构跑分，按官方支持周期、核心差异、硬件上限与微软官方入口帮你快速选型。">
 <meta property="og:title" content="Windows Editions Guide · Windows 版本选择指南">
-<meta property="og:description" content="Mobile-native bilingual guide comparing Windows 11 & 10 editions with lifecycle timelines, diff-first summaries, and official Microsoft links.">
+<meta property="og:description" content="Mobile-first bilingual guide comparing Windows 11 & 10 editions with lifecycles, key differences, hardware limits, and official Microsoft links.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://r3v01nter.github.io/windows-editions/mobile.html">
 <meta property="og:image" content="https://r3v01nter.github.io/windows-editions/assets/preview-mobile.png">
-<meta name="theme-color" content="#f3f5f8">
+<meta name="theme-color" content="#f7f9fd">
 <link rel="canonical" href="https://r3v01nter.github.io/windows-editions/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3Crect x='12.9' y='2' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3Crect x='2' y='12.9' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3Crect x='12.9' y='12.9' width='9.1' height='9.1' rx='1.4' fill='%230067c0'/%3E%3C/svg%3E">
-<title>Windows 版本指南</title>
+<title>Windows 版本选择指南</title>
 <script>
   try {
     var qs = new URLSearchParams(location.search);
@@ -24,71 +24,74 @@
 <link rel="stylesheet" href="src/mobile.css">
 </head>
 <body>
-<div class="app">
-  <main class="viewport" id="mRoot" tabindex="-1"></main>
-
-  <div class="tray" id="mTray" hidden aria-live="polite">
-    <div class="tray-info">
-      <i class="dot" id="mTrayDot"></i>
-      <span id="mTrayText"></span>
-    </div>
-    <div class="tray-actions">
-      <button type="button" class="tray-clear" id="mTrayClear" aria-label="清除">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg>
-      </button>
-      <button type="button" class="tray-go" id="mTrayGo"></button>
-    </div>
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#/home" data-route="home">
+    <span class="win-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="brand-name" id="brandName">Windows 版本指南</span>
+  </a>
+  <div class="header-actions">
+    <button class="icon-btn" type="button" id="searchToggle" aria-label="搜索" aria-expanded="false" aria-controls="searchDrop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+    </button>
+    <button class="icon-btn" type="button" id="menuToggle" aria-label="菜单" aria-expanded="false" aria-controls="menuDrawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
+</header>
 
-  <nav class="tabbar" aria-label="主导航">
-    <button type="button" data-tab="discover">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 9.5 6-2-2 6-6 2Z"/></svg>
-      <span data-i18n="tabDiscover">发现</span>
+<div class="search-drop" id="searchDrop" hidden>
+  <form class="search-form" id="searchForm" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+    <input id="headerSearchInput" type="search" autocomplete="off" placeholder="搜索版本或功能（如 BitLocker、LTSC）">
+    <button class="icon-btn sm" type="button" id="headerSearchClear" aria-label="清空" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg>
     </button>
-    <button type="button" data-tab="editions">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="7" rx="1.6"/><rect x="13.5" y="4" width="7" height="7" rx="1.6"/><rect x="3.5" y="13" width="7" height="7" rx="1.6"/><rect x="13.5" y="13" width="7" height="7" rx="1.6"/></svg>
-      <span data-i18n="tabEditions">版本</span>
+    <button class="btn btn-secondary btn-sm" type="submit" id="headerSearchBtn">搜索</button>
+  </form>
+</div>
+
+<main class="main" id="main" tabindex="-1"></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<div class="tray" id="cmpTray" hidden aria-live="polite">
+  <div class="tray-info">
+    <i class="ed-dot" id="cmpTrayDot"></i>
+    <span id="cmpTrayText"></span>
+  </div>
+  <div class="tray-actions">
+    <button class="tray-x" type="button" id="cmpTrayClear" aria-label="取消选择">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg>
     </button>
-    <button type="button" data-tab="compare">
-      <span class="tab-ic">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="7.5" height="15" rx="1.8"/><rect x="13.5" y="4.5" width="7.5" height="15" rx="1.8"/></svg>
-        <i class="tab-badge" id="mCmpBadge" hidden></i>
-      </span>
-      <span data-i18n="tabCompare">对比</span>
-    </button>
-    <button type="button" data-tab="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><circle cx="11" cy="11" r="6.8"/><path d="m16.2 16.2 4.3 4.3"/></svg>
-      <span data-i18n="tabSearch">搜索</span>
-    </button>
+    <button class="btn btn-primary btn-sm" type="button" id="cmpTrayGo"></button>
+  </div>
+</div>
+
+<!-- Slide-down Site Navigation Drawer -->
+<div class="drawer-layer" id="menuDrawer" hidden>
+  <div class="layer-scrim" data-close-drawer></div>
+  <nav class="drawer-panel" aria-label="站点导航">
+    <div class="drawer-links" id="drawerLinks"></div>
+    <div class="drawer-sep"></div>
+    <div class="drawer-utils" id="drawerUtils"></div>
   </nav>
 </div>
 
-<!-- Native Bottom Sheet (Picker, Preferences, Feature Matrix, Notes) -->
-<div class="sheet-host" id="mSheet" hidden>
-  <div class="sheet-scrim" data-close-sheet></div>
-  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="mSheetTitle">
-    <div class="sheet-grip"><span></span></div>
-    <header class="sheet-head">
-      <h2 id="mSheetTitle"></h2>
-      <button type="button" class="round-btn" data-close-sheet aria-label="关闭">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg>
+<!-- Reusable Modal / Picker Sheet -->
+<div class="modal-layer" id="modalLayer" hidden>
+  <div class="layer-scrim" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="modal-head">
+      <h2 id="modalTitle"></h2>
+      <button class="icon-btn" type="button" data-close-modal aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </header>
-    <div class="sheet-body" id="mSheetBody"></div>
+    <div class="modal-body" id="modalBody"></div>
   </section>
 </div>
 
-<!-- Full-screen Stepped Advisor Modal -->
-<div class="modal-host" id="mAdvisor" hidden role="dialog" aria-modal="true" aria-labelledby="mAdvTitle">
-  <header class="adv-head">
-    <button type="button" class="adv-close" id="mAdvClose" data-i18n="close">关闭</button>
-    <span class="adv-title" id="mAdvTitle"></span>
-    <button type="button" class="adv-reset" id="mAdvReset" data-i18n="restart">重来</button>
-  </header>
-  <div class="adv-body" id="mAdvBody"></div>
-</div>
-
-<div class="toast" id="mToast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="src/data.js"></script>
 <script src="src/mobile.js"></script>
