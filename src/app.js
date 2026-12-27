@@ -153,7 +153,7 @@
     return base;
   };
 
-  const state = Object.assign(loadPrefs(), { view: 'home', detailId: null, search: '', matrixMode: 'cards', lastList: { view: 'store', os: '11', filter: 'common', q: '' } });
+  const state = Object.assign(loadPrefs(), { view: 'home', detailId: null, search: '', lastList: { view: 'store', os: '11', filter: 'common', q: '' } });
   const save = () => {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
@@ -456,25 +456,13 @@
       return `<tr class="group-row"><th scope="colgroup" colspan="${eds.length + 1}">${g.title}</th></tr>` +
         visible.map((r) => `<tr class="${r.same ? 'same' : 'diff'}"><th scope="row">${r.label}</th>${r.cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
     }).join('');
-    const cardHTMLMob = groups.map((g) => {
-      const visible = state.diffOnly ? g.rows.filter((r) => !r.same) : g.rows;
-      if (!visible.length) return '';
-      return `<section class="m-grp"><h2 class="m-grp-title">${g.title}</h2>` +
-        visible.map((r) => `<div class="m-feat${r.same ? ' same' : ''}"><div class="m-feat-title">${r.label}</div><div class="m-feat-grid">${eds.map((e, i) => `<button class="m-cell${r.stack ? ' stack' : ''}" type="button" data-detail="${e.id}"><span class="m-cell-name"><i class="ed-dot" style="--dot:${e.color}" aria-hidden="true"></i>${esc(pick(e, 'short'))}</span><span class="m-cell-val">${r.cells[i]}</span></button>`).join('')}</div></div>`).join('') +
-        `</section>`;
-    }).join('');
-    els.views.matrix.innerHTML = `<div class="page matrix-page mode-${state.matrixMode}">
+    els.views.matrix.innerHTML = `<div class="page matrix-page">
       <header class="page-head">
         <div>
           <h1>Windows ${state.os} ${t('navMatrix')}</h1>
           <p class="matrix-sub-desk">${t('matrixSub')}</p>
-          <p class="matrix-sub-mob">${t('matrixSubMob')}</p>
         </div>
         <div class="matrix-controls">
-          <div class="m-view-seg" role="group">
-            <button type="button" class="${state.matrixMode === 'cards' ? 'active' : ''}" data-matrix-mode="cards">${t('viewCards')}</button>
-            <button type="button" class="${state.matrixMode === 'table' ? 'active' : ''}" data-matrix-mode="table">${t('viewTable')}</button>
-          </div>
           <label class="toggle">
             <input type="checkbox" data-diff-toggle ${state.diffOnly ? 'checked' : ''}>
             <span class="toggle-track" aria-hidden="true"><i></i></span>
@@ -489,7 +477,6 @@
         <button class="preset-chip" type="button" data-preset="w${state.os}-ltsc,w${state.os}-iot">LTSC vs IoT</button>
       </div>
       <p class="truth-line">${t('truthNote')}</p>
-      <div class="m-matrix-cards">${cardHTMLMob}</div>
       <div class="table-wrap m-matrix-table"><div class="table-scroll" tabindex="0">
         <table class="data-table matrix-table">
           <thead><tr><th></th>${eds.map((e) => `<th><button class="col-link" type="button" data-detail="${e.id}"><i class="ed-dot" style="--dot:${e.color}" aria-hidden="true"></i>${esc(pick(e, 'short'))}</button></th>`).join('')}</tr></thead>
@@ -1043,8 +1030,6 @@
       openSuggest(els.searchInput.value);
       return;
     }
-    const mMode = e.target.closest('[data-matrix-mode]');
-    if (mMode) { state.matrixMode = mMode.dataset.matrixMode; renderMatrix(); return; }
     if (e.target.closest('#searchClear')) { els.searchInput.value = ''; syncSearchState(''); els.searchInput.focus(); openSuggest(''); return; }
     if (e.target.closest('#searchCancel')) { els.topbar.classList.remove('s-open'); closeSuggest(); return; }
     if (e.target.closest('#backTop')) { els.workspace.scrollTo({ top: 0, behavior: 'smooth' }); return; }

@@ -541,28 +541,7 @@ body.dock-open .back-top { bottom: 86px; }
 .toast.show { opacity: 1; transform: translateY(0); }
 
 .mobile-nav { display: none; }
-.matrix-sub-mob, .m-view-seg, .m-matrix-cards { display: none; }
 .matrix-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.m-view-seg { display: none; height: 44px; padding: 0; background: var(--track); border: 1px solid var(--line); border-radius: var(--r-ctl); overflow: hidden; }
-.m-view-seg button { min-width: 56px; min-height: 44px; height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
-.m-view-seg button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-xs); }
-.m-grp + .m-grp { margin-top: 18px; }
-.m-grp-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 8px 2px; letter-spacing: .01em; }
-.m-feat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 12px; box-shadow: var(--shadow-xs); }
-.m-feat + .m-feat { margin-top: 8px; }
-.m-feat.same { opacity: .82; }
-.m-feat-title { font-size: 13.5px; font-weight: 650; color: var(--text); margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
-.m-feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.m-cell { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); text-align: left; min-width: 0; }
-.m-cell.stack { flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; padding: 8px 9px; }
-.m-cell:active { background: var(--surface-3); }
-.m-cell-name { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.m-cell.stack .m-cell-name { max-width: 100%; }
-.m-cell-val { flex-shrink: 0; font-size: 12px; font-weight: 650; text-align: right; }
-.m-cell.stack .m-cell-val { text-align: left; }
-.m-cell-val .badge { min-height: 22px; padding: 1px 6px; font-size: 12px; }
-.m-cell-val .sup-stack { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px; }
-.m-cell-val .esu-tag { font-size: 12px; padding: 1px 5px; }
 
 /* ---------------- Responsive Breakpoints ---------------- */
 @media (min-width: 1560px) {
@@ -604,13 +583,6 @@ body.dock-open .back-top { bottom: 86px; }
   .page { padding: 14px 16px calc(92px + env(safe-area-inset-bottom, 0px)); }
   body.dock-open .page { padding-bottom: calc(152px + env(safe-area-inset-bottom, 0px)); }
   .hero { padding: 6px 0 4px; gap: 18px; }
-  .matrix-sub-desk { display: none; }
-  .matrix-sub-mob { display: block; }
-  .m-view-seg { display: inline-flex; }
-  .matrix-page.mode-cards .m-matrix-cards { display: block; }
-  .matrix-page.mode-cards .m-matrix-table { display: none; }
-  .matrix-page.mode-table .m-matrix-cards { display: none; }
-  .matrix-page.mode-table .m-matrix-table { display: block; }
   .matrix-table { table-layout: fixed; min-width: 680px; }
   .matrix-table thead th:first-child, .matrix-table tbody th:not([colspan]) { width: 92px; max-width: 92px; white-space: normal; word-break: break-word; font-size: 12px; line-height: 1.3; padding: 8px 6px; }
   .matrix-table tr.group-row th { width: auto; max-width: none; white-space: nowrap; }
@@ -690,14 +662,12 @@ body.dock-open .back-top { bottom: 86px; }
 }
 @media (max-width: 340px) {
   .brand-name { display: none; }
-  .m-feat-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 960px) {
   :root { --top-h: 48px; }
   .mobile-nav { height: calc(48px + env(safe-area-inset-bottom, 0px)); }
   .mobile-nav button { flex-direction: row; gap: 4px; min-height: 44px; }
   .page { padding: 10px 14px 108px; }
-  .mobile-os-bar { margin-bottom: 8px; }
   .page-head { padding-bottom: 10px; margin-bottom: 10px; }
   .toolbar { margin-bottom: 10px; }
   .compare-dock { left: 50%; right: auto; bottom: calc(54px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 20px); transform: translate(-50%, 150%); }
@@ -1379,7 +1349,7 @@ window.WE_DATA = {
     return base;
   };
 
-  const state = Object.assign(loadPrefs(), { view: 'home', detailId: null, search: '', matrixMode: 'cards', lastList: { view: 'store', os: '11', filter: 'common', q: '' } });
+  const state = Object.assign(loadPrefs(), { view: 'home', detailId: null, search: '', lastList: { view: 'store', os: '11', filter: 'common', q: '' } });
   const save = () => {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
@@ -1682,25 +1652,13 @@ window.WE_DATA = {
       return `<tr class="group-row"><th scope="colgroup" colspan="${eds.length + 1}">${g.title}</th></tr>` +
         visible.map((r) => `<tr class="${r.same ? 'same' : 'diff'}"><th scope="row">${r.label}</th>${r.cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
     }).join('');
-    const cardHTMLMob = groups.map((g) => {
-      const visible = state.diffOnly ? g.rows.filter((r) => !r.same) : g.rows;
-      if (!visible.length) return '';
-      return `<section class="m-grp"><h2 class="m-grp-title">${g.title}</h2>` +
-        visible.map((r) => `<div class="m-feat${r.same ? ' same' : ''}"><div class="m-feat-title">${r.label}</div><div class="m-feat-grid">${eds.map((e, i) => `<button class="m-cell${r.stack ? ' stack' : ''}" type="button" data-detail="${e.id}"><span class="m-cell-name"><i class="ed-dot" style="--dot:${e.color}" aria-hidden="true"></i>${esc(pick(e, 'short'))}</span><span class="m-cell-val">${r.cells[i]}</span></button>`).join('')}</div></div>`).join('') +
-        `</section>`;
-    }).join('');
-    els.views.matrix.innerHTML = `<div class="page matrix-page mode-${state.matrixMode}">
+    els.views.matrix.innerHTML = `<div class="page matrix-page">
       <header class="page-head">
         <div>
           <h1>Windows ${state.os} ${t('navMatrix')}</h1>
           <p class="matrix-sub-desk">${t('matrixSub')}</p>
-          <p class="matrix-sub-mob">${t('matrixSubMob')}</p>
         </div>
         <div class="matrix-controls">
-          <div class="m-view-seg" role="group">
-            <button type="button" class="${state.matrixMode === 'cards' ? 'active' : ''}" data-matrix-mode="cards">${t('viewCards')}</button>
-            <button type="button" class="${state.matrixMode === 'table' ? 'active' : ''}" data-matrix-mode="table">${t('viewTable')}</button>
-          </div>
           <label class="toggle">
             <input type="checkbox" data-diff-toggle ${state.diffOnly ? 'checked' : ''}>
             <span class="toggle-track" aria-hidden="true"><i></i></span>
@@ -1715,7 +1673,6 @@ window.WE_DATA = {
         <button class="preset-chip" type="button" data-preset="w${state.os}-ltsc,w${state.os}-iot">LTSC vs IoT</button>
       </div>
       <p class="truth-line">${t('truthNote')}</p>
-      <div class="m-matrix-cards">${cardHTMLMob}</div>
       <div class="table-wrap m-matrix-table"><div class="table-scroll" tabindex="0">
         <table class="data-table matrix-table">
           <thead><tr><th></th>${eds.map((e) => `<th><button class="col-link" type="button" data-detail="${e.id}"><i class="ed-dot" style="--dot:${e.color}" aria-hidden="true"></i>${esc(pick(e, 'short'))}</button></th>`).join('')}</tr></thead>
@@ -2269,8 +2226,6 @@ window.WE_DATA = {
       openSuggest(els.searchInput.value);
       return;
     }
-    const mMode = e.target.closest('[data-matrix-mode]');
-    if (mMode) { state.matrixMode = mMode.dataset.matrixMode; renderMatrix(); return; }
     if (e.target.closest('#searchClear')) { els.searchInput.value = ''; syncSearchState(''); els.searchInput.focus(); openSuggest(''); return; }
     if (e.target.closest('#searchCancel')) { els.topbar.classList.remove('s-open'); closeSuggest(); return; }
     if (e.target.closest('#backTop')) { els.workspace.scrollTo({ top: 0, behavior: 'smooth' }); return; }
